@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consult Room — HERE Realty</title>
+<style>
+  html, body { margin:0; height:100%; background:#2B2D42; font-family:-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif; }
+  #bar { height:44px; display:flex; align-items:center; justify-content:space-between; padding:0 20px; color:#EDF2FA; box-sizing:border-box; }
+  #bar .title { font-weight:700; letter-spacing:.5px; font-size:16px; }
+  #bar .title span { color:#CC3333; }
+  #bar .meta { font-size:13px; color:#8D99AE; }
+  iframe { display:block; width:100%; height:calc(100vh - 44px); border:0; background:#fff; }
+</style>
+</head>
+<body>
+<div id="bar">
+  <div class="title"><span>HERE</span> REALTY — CONSULT ROOM</div>
+  <div class="meta" id="stamp"></div>
+</div>
+<iframe id="cal" title="Consultation Room Calendar"></iframe>
+<script>
+  var SRC = "https://calendar.google.com/calendar/embed?src=77089bac395ead0e9e097925be6895704f95b4dfd7ac6f959ce2e8d68e95fd2c%40group.calendar.google.com&ctz=America%2FNew_York&mode=WEEK";
+  function load() {
+    document.getElementById("cal").src = SRC + "&cb=" + Date.now();
+    document.getElementById("stamp").textContent =
+      "Updated " + new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  }
+  load();
+  setInterval(load, 30 * 60 * 1000);
+</script>
+</body>
+</html>
