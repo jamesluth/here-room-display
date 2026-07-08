@@ -10,7 +10,12 @@
   #bar .title { font-weight:700; letter-spacing:.5px; font-size:16px; }
   #bar .title span { color:#CC3333; }
   #bar .meta { font-size:13px; color:#8D99AE; }
-  iframe { display:block; width:100%; height:calc(100vh - 44px); border:0; background:#fff; }
+  /* ZOOM: lower = more hours visible. Tune this one number. */
+  :root { --zoom: 0.6; }
+  #wrap { width:100%; height:calc(100vh - 44px); overflow:hidden; }
+  iframe { display:block; border:0; background:#fff;
+           width:calc(100% / var(--zoom)); height:calc((100vh - 44px) / var(--zoom));
+           transform:scale(var(--zoom)); transform-origin:top left; }
 </style>
 </head>
 <body>
@@ -18,7 +23,7 @@
   <div class="title"><span>HERE</span> REALTY — CONSULT ROOM</div>
   <div class="meta" id="stamp"></div>
 </div>
-<iframe id="cal" title="Consultation Room Calendar"></iframe>
+<div id="wrap"><iframe id="cal" title="Consultation Room Calendar"></iframe></div>
 <script>
   var SRC = "https://calendar.google.com/calendar/embed?src=77089bac395ead0e9e097925be6895704f95b4dfd7ac6f959ce2e8d68e95fd2c%40group.calendar.google.com&ctz=America%2FNew_York&mode=WEEK";
   function load() {
